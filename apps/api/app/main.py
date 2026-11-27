@@ -1,5 +1,6 @@
 import os
 from datetime import date
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -11,12 +12,22 @@ from app.models import BatchLot, CustodyEvent
 from app.services.agronomist import query_agronomist_rag
 from app.services.kebs import compute_custody_hash, compute_kebs_eas762_score
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql+asyncpg://soyasync:soyasync@localhost:5433/soyasync_ke",
-)
+DEFAULT_DATABASE_URL = "postgresql+asyncpg://soyasync:soyasync@localhost:5433/soyasync_ke"
 
-DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+asyncpg://", 1).replace("postgresql://", "postgresql+asyncpg://", 1)
+
+def normalize_async_database_url(raw_url: str) -> str:
+    if raw_url.startswith("postgresql+asyncpg://"):
+        return raw_url
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+    if raw_url.startswith("postgres://"):
+        return raw_url.replace("postgres://", "postgresql+asyncpg://", 1)
+    return raw_url
+
+
+DATABASE_URL = normalize_async_database_url(
+    os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)
+)
 engine = create_async_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
@@ -33,6 +44,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.on_event("shutdown")
+async def on_shutdown() -> None:
+    await engine.dispose()
 
 
 class LotIntakeRequest(BaseModel):
@@ -55,7 +71,16 @@ class AgronomistChatRequest(BaseModel):
     county: str | None = "Kakamega"
 
 
-@app.get("/health")
+@app.get("/", tags=["health"])
+async def root():
+    return {
+        "service": "soyasync-api",
+        "version": "1.0.0",
+        "status": "ok",
+    }
+
+
+@app.get("/health", tags=["health"])
 async def health():
     return {"status": "ok", "service": "soyasync-api"}
 
