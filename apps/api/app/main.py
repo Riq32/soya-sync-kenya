@@ -16,6 +16,7 @@ DATABASE_URL = os.getenv(
     "postgresql+asyncpg://soyasync:soyasync@localhost:5433/soyasync_ke",
 )
 
+DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+asyncpg://", 1).replace("postgresql://", "postgresql+asyncpg://", 1)
 engine = create_async_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
