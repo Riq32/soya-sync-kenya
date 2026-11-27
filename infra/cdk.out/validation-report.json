@@ -1,0 +1,39 @@
+{
+  "version": "55.0.0",
+  "title": "Validation Report",
+  "pluginReports": [
+    {
+      "pluginName": "CloudFormation Validate",
+      "pluginVersion": "1.17.1",
+      "conclusion": "success",
+      "violations": [
+        {
+          "ruleName": "W9008",
+          "description": "StorageEncrypted: RDS instance should have StorageEncrypted set to true",
+          "suggestedFix": "Set StorageEncrypted to true",
+          "severity": "warning",
+          "ruleMetadata": {
+            "category": "Security"
+          },
+          "violatingConstructs": [
+            {
+              "constructPath": "SoyaSyncKenyaStack/SoyaSyncPostgisDb/Resource",
+              "constructFqn": "aws-cdk-lib.aws_rds.CfnDBInstance",
+              "libraryVersion": "2.278.0",
+              "cloudFormationResource": {
+                "templatePath": "SoyaSyncKenyaStack.template.json",
+                "logicalId": "SoyaSyncPostgisDb6507277C",
+                "propertyPaths": [
+                  "Properties.StorageEncrypted"
+                ]
+              },
+              "stackTraces": [
+                "...aws-cdk-lib, jsii runtime, node internals...\n(no user code in 10 frames, use --stack-trace-limit to capture more)"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

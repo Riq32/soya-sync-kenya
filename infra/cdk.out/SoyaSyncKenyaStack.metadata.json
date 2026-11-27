@@ -1,0 +1,882 @@
+{
+  "/SoyaSyncKenyaStack": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    },
+    {
+      "type": "aws:cdk:acknowledged-rules",
+      "data": {
+        "CloudFormation-Validate::W3010": "Literal AZs in template are the result of accessing stack.availabilityZones, this is expected and safe"
+      },
+      "trace": [
+        "    ...aws-cdk-lib, jsii runtime...",
+        "    (no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    },
+    {
+      "type": "aws:cdk:templateFile",
+      "data": "SoyaSyncKenyaStack.template.json"
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiService": [
+    {
+      "type": "aws:cdk:warning",
+      "data": "Enable the 'circuitBreaker' property to trigger a quicker deployment failure if tasks are failing to start up (without this setting deployments may take up to 3 hours to fail). [ack: @aws-cdk/aws-ecs:shouldUseCircuitBreaker]",
+      "trace": [
+        "Annotations.addMessage (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:4179)",
+        "Annotations.addWarningV2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:2785)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/base/base-service.js:1:14814)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/no-box-stack-traces.js:1:349)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/fargate/fargate-service.js:1:8083)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/prop-injectable.js:1:861)",
+        "Kernel._Kernel_create (/tmp/tmp7fquk71u/lib/program.js:1:64029)",
+        "Kernel.create (/tmp/tmp7fquk71u/lib/program.js:1:53570)",
+        "KernelHost.processRequest (/tmp/tmp7fquk71u/lib/program.js:1:233887)",
+        "KernelHost.run (/tmp/tmp7fquk71u/lib/program.js:1:232744)",
+        "Immediate._onImmediate (/tmp/tmp7fquk71u/lib/program.js:1:232788)",
+        "process.processImmediate (node:internal/timers:484:21)"
+      ]
+    },
+    {
+      "type": "aws:cdk:warning",
+      "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+      "trace": [
+        "Annotations.addMessage (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:4179)",
+        "Annotations.addWarningV2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:2785)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/base/base-service.js:1:16436)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/no-box-stack-traces.js:1:349)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/fargate/fargate-service.js:1:8083)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/prop-injectable.js:1:861)",
+        "Kernel._Kernel_create (/tmp/tmp7fquk71u/lib/program.js:1:64029)",
+        "Kernel.create (/tmp/tmp7fquk71u/lib/program.js:1:53570)",
+        "KernelHost.processRequest (/tmp/tmp7fquk71u/lib/program.js:1:233887)",
+        "KernelHost.run (/tmp/tmp7fquk71u/lib/program.js:1:232744)",
+        "Immediate._onImmediate (/tmp/tmp7fquk71u/lib/program.js:1:232788)",
+        "process.processImmediate (node:internal/timers:484:21)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebService": [
+    {
+      "type": "aws:cdk:warning",
+      "data": "Enable the 'circuitBreaker' property to trigger a quicker deployment failure if tasks are failing to start up (without this setting deployments may take up to 3 hours to fail). [ack: @aws-cdk/aws-ecs:shouldUseCircuitBreaker]",
+      "trace": [
+        "Annotations.addMessage (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:4179)",
+        "Annotations.addWarningV2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:2785)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/base/base-service.js:1:14814)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/no-box-stack-traces.js:1:349)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/fargate/fargate-service.js:1:8083)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/prop-injectable.js:1:861)",
+        "Kernel._Kernel_create (/tmp/tmp7fquk71u/lib/program.js:1:64029)",
+        "Kernel.create (/tmp/tmp7fquk71u/lib/program.js:1:53570)",
+        "KernelHost.processRequest (/tmp/tmp7fquk71u/lib/program.js:1:233887)",
+        "KernelHost.run (/tmp/tmp7fquk71u/lib/program.js:1:232744)",
+        "Immediate._onImmediate (/tmp/tmp7fquk71u/lib/program.js:1:232788)",
+        "process.processImmediate (node:internal/timers:484:21)"
+      ]
+    },
+    {
+      "type": "aws:cdk:warning",
+      "data": "minHealthyPercent has not been configured so the default value of 50% is used. The number of running tasks will decrease below the desired count during deployments etc. See https://github.com/aws/aws-cdk/issues/31705 [ack: @aws-cdk/aws-ecs:minHealthyPercent]",
+      "trace": [
+        "Annotations.addMessage (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:4179)",
+        "Annotations.addWarningV2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/annotations.js:1:2785)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/base/base-service.js:1:16436)",
+        "new BaseService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/no-box-stack-traces.js:1:349)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ecs/lib/fargate/fargate-service.js:1:8083)",
+        "new FargateService2 (/tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/core/lib/prop-injectable.js:1:861)",
+        "Kernel._Kernel_create (/tmp/tmp7fquk71u/lib/program.js:1:64029)",
+        "Kernel.create (/tmp/tmp7fquk71u/lib/program.js:1:53570)",
+        "KernelHost.processRequest (/tmp/tmp7fquk71u/lib/program.js:1:233887)",
+        "KernelHost.run (/tmp/tmp7fquk71u/lib/program.js:1:232744)",
+        "Immediate._onImmediate (/tmp/tmp7fquk71u/lib/program.js:1:232788)",
+        "process.processImmediate (node:internal/timers:484:21)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/LoadBalancerUrl": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "LoadBalancerUrl"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ClusterName": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ClusterName"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDefArn": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDefArn"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiSecurityGroupId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiSecurityGroupId"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/PrivateSubnetIds": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PrivateSubnetIds"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpc386658CE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/IGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcIGW01371CDA"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/VPCGW": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcVPCGW6E90BC7E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/PostgisSecurityGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PostgisSecurityGroup6804396B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/PostgisSecurityGroup/from SoyaSyncKenyaStackApiSecurityGroup76D5A83D:5432": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "PostgisSecurityGroupfromSoyaSyncKenyaStackApiSecurityGroup76D5A83D54327C6C9262"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiSecurityGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiSecurityGroup4E5BB726"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiSecurityGroup/from SoyaSyncKenyaStackAlbSecurityGroup41F77C97:8000": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiSecurityGroupfromSoyaSyncKenyaStackAlbSecurityGroup41F77C9780001C0A5C51"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebSecurityGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebSecurityGroup73AF7387"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebSecurityGroup/from SoyaSyncKenyaStackAlbSecurityGroup41F77C97:3000": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebSecurityGroupfromSoyaSyncKenyaStackAlbSecurityGroup41F77C973000D4DE5C74"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/AlbSecurityGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "AlbSecurityGroup86A59E99"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncPostgisDb/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncPostgisDb6507277C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncCluster/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncClusterBED54CF3"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncAlb/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncAlbF316A0BE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDef/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDef37DBDBD0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiService/Service": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiServiceC9037CF0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTargetGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTargetGroup5723F19D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebTaskDef/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebTaskDefDC37DBDB"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebService/Service": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebService7F8A1763"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet1Subnet7B842802"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:291 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet1RouteTable18D8367C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:291 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet1RouteTableAssociationE294209B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:291 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet1DefaultRouteAE9563B5"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:229 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib, jsii runtime..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/EIP": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet1EIPC0BCC5EA"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/NATGateway": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet1NATGateway4C79C18F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet2Subnet558F2966"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:291 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet2RouteTable4D6819AB"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:291 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet2RouteTableAssociationE08B219D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:291 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPublicSubnet2DefaultRouteECD2DDE4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:229 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib, jsii runtime..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet1Subnet10F4041A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:293 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet1RouteTable110D37EF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:293 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet1RouteTableAssociationE45ED8C8"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:293 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet1DefaultRouteBE15B8E7"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/Subnet": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet2Subnet259492F9"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:293 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/RouteTable": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet2RouteTable21E9CFA3"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:293 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/RouteTableAssociation": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet2RouteTableAssociationBF747108"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        ".../tmp/jsii-kernel-CuxBzW/node_modules/aws-cdk-lib/aws-ec2/lib/vpc.js:1:293 in aws-cdk-lib...",
+        "Array.forEach (:)",
+        "...aws-cdk-lib..."
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/DefaultRoute": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncVpcPrivateSubnet2DefaultRouteF490F83B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncPostgisDb/SubnetGroup/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncPostgisDbSubnetGroupCEB88A5F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncPostgisDb/Secret/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncKenyaStackSoyaSyncPostgisDbSecret7A7F913C3fdaad7efa858a3daf9490cf0a702aeb"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncAlb/HttpListener/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncAlbHttpListenerD966C89B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDef/TaskRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDefTaskRole76FB19FA"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDef/ExecutionRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDefExecutionRoleE6ABB053"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebTaskDef/TaskRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebTaskDefTaskRole73B79392"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebTaskDef/ExecutionRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebTaskDefExecutionRoleA6D04B61"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncPostgisDb/Secret/Attachment/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncPostgisDbSecretAttachmentAC2E9B6E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncAlb/HttpListener/ApiRoutingRule/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncAlbHttpListenerApiRoutingRuleF6C99923"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/SoyaSyncAlb/HttpListener/WebTargetGroupGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SoyaSyncAlbHttpListenerWebTargetGroupGroup3C7607E7"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDef/TaskRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDefTaskRoleDefaultPolicy66F6BAC0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDef/ApiContainer/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDefApiContainerLogGroup0ACF4D7F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/ApiTaskDef/ExecutionRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ApiTaskDefExecutionRoleDefaultPolicy358EAD94"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebTaskDef/WebContainer/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebTaskDefWebContainerLogGroup8D160E42"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, jsii runtime...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/SoyaSyncKenyaStack/WebTaskDef/ExecutionRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "WebTaskDefExecutionRoleDefaultPolicyABD5D4E0"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ]
+}

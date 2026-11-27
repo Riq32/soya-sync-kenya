@@ -1,0 +1,1471 @@
+{
+ "Resources": {
+  "SoyaSyncVpc386658CE": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/Resource"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet1Subnet7B842802": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/18",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/Subnet"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet1RouteTable18D8367C": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/RouteTable"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet1RouteTableAssociationE294209B": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPublicSubnet1RouteTable18D8367C"
+    },
+    "SubnetId": {
+     "Ref": "SoyaSyncVpcPublicSubnet1Subnet7B842802"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet1DefaultRouteAE9563B5": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "SoyaSyncVpcIGW01371CDA"
+    },
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPublicSubnet1RouteTable18D8367C"
+    }
+   },
+   "DependsOn": [
+    "SoyaSyncVpcVPCGW6E90BC7E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet1EIPC0BCC5EA": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/EIP"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet1NATGateway4C79C18F": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "SoyaSyncVpcPublicSubnet1EIPC0BCC5EA",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "SoyaSyncVpcPublicSubnet1Subnet7B842802"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "SoyaSyncVpcPublicSubnet1DefaultRouteAE9563B5",
+    "SoyaSyncVpcPublicSubnet1RouteTableAssociationE294209B"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet1/NATGateway"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet2Subnet558F2966": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.64.0/18",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/Subnet"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet2RouteTable4D6819AB": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/RouteTable"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet2RouteTableAssociationE08B219D": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPublicSubnet2RouteTable4D6819AB"
+    },
+    "SubnetId": {
+     "Ref": "SoyaSyncVpcPublicSubnet2Subnet558F2966"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "SoyaSyncVpcPublicSubnet2DefaultRouteECD2DDE4": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "SoyaSyncVpcIGW01371CDA"
+    },
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPublicSubnet2RouteTable4D6819AB"
+    }
+   },
+   "DependsOn": [
+    "SoyaSyncVpcVPCGW6E90BC7E"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet1Subnet10F4041A": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.128.0/18",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/Subnet"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet1RouteTable110D37EF": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/RouteTable"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet1RouteTableAssociationE45ED8C8": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPrivateSubnet1RouteTable110D37EF"
+    },
+    "SubnetId": {
+     "Ref": "SoyaSyncVpcPrivateSubnet1Subnet10F4041A"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet1DefaultRouteBE15B8E7": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "SoyaSyncVpcPublicSubnet1NATGateway4C79C18F"
+    },
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPrivateSubnet1RouteTable110D37EF"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet2Subnet259492F9": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.192.0/18",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/Subnet"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet2RouteTable21E9CFA3": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/RouteTable"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet2RouteTableAssociationBF747108": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPrivateSubnet2RouteTable21E9CFA3"
+    },
+    "SubnetId": {
+     "Ref": "SoyaSyncVpcPrivateSubnet2Subnet259492F9"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "SoyaSyncVpcPrivateSubnet2DefaultRouteF490F83B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "SoyaSyncVpcPublicSubnet1NATGateway4C79C18F"
+    },
+    "RouteTableId": {
+     "Ref": "SoyaSyncVpcPrivateSubnet2RouteTable21E9CFA3"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "SoyaSyncVpcIGW01371CDA": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "SoyaSyncKenyaStack/SoyaSyncVpc"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/IGW"
+   }
+  },
+  "SoyaSyncVpcVPCGW6E90BC7E": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "SoyaSyncVpcIGW01371CDA"
+    },
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncVpc/VPCGW"
+   }
+  },
+  "PostgisSecurityGroup6804396B": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "SoyaSyncKenyaStack/PostgisSecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/PostgisSecurityGroup/Resource"
+   }
+  },
+  "PostgisSecurityGroupfromSoyaSyncKenyaStackApiSecurityGroup76D5A83D54327C6C9262": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "FastAPI to RDS PostGIS",
+    "FromPort": 5432,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "PostgisSecurityGroup6804396B",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ApiSecurityGroup4E5BB726",
+      "GroupId"
+     ]
+    },
+    "ToPort": 5432
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/PostgisSecurityGroup/from SoyaSyncKenyaStackApiSecurityGroup76D5A83D:5432"
+   }
+  },
+  "ApiSecurityGroup4E5BB726": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "SoyaSyncKenyaStack/ApiSecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiSecurityGroup/Resource"
+   }
+  },
+  "ApiSecurityGroupfromSoyaSyncKenyaStackAlbSecurityGroup41F77C9780001C0A5C51": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "ALB to FastAPI",
+    "FromPort": 8000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "ApiSecurityGroup4E5BB726",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "AlbSecurityGroup86A59E99",
+      "GroupId"
+     ]
+    },
+    "ToPort": 8000
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiSecurityGroup/from SoyaSyncKenyaStackAlbSecurityGroup41F77C97:8000"
+   }
+  },
+  "WebSecurityGroup73AF7387": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "SoyaSyncKenyaStack/WebSecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebSecurityGroup/Resource"
+   }
+  },
+  "WebSecurityGroupfromSoyaSyncKenyaStackAlbSecurityGroup41F77C973000D4DE5C74": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "ALB to Next.js",
+    "FromPort": 3000,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "WebSecurityGroup73AF7387",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "AlbSecurityGroup86A59E99",
+      "GroupId"
+     ]
+    },
+    "ToPort": 3000
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebSecurityGroup/from SoyaSyncKenyaStackAlbSecurityGroup41F77C97:3000"
+   }
+  },
+  "AlbSecurityGroup86A59E99": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "SoyaSyncKenyaStack/AlbSecurityGroup",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "SecurityGroupIngress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Public HTTP",
+      "FromPort": 80,
+      "IpProtocol": "tcp",
+      "ToPort": 80
+     }
+    ],
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/AlbSecurityGroup/Resource"
+   }
+  },
+  "SoyaSyncPostgisDbSubnetGroupCEB88A5F": {
+   "Type": "AWS::RDS::DBSubnetGroup",
+   "Properties": {
+    "DBSubnetGroupDescription": "Subnet group for SoyaSyncPostgisDb database",
+    "SubnetIds": [
+     {
+      "Ref": "SoyaSyncVpcPrivateSubnet1Subnet10F4041A"
+     },
+     {
+      "Ref": "SoyaSyncVpcPrivateSubnet2Subnet259492F9"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncPostgisDb/SubnetGroup/Default"
+   }
+  },
+  "SoyaSyncKenyaStackSoyaSyncPostgisDbSecret7A7F913C3fdaad7efa858a3daf9490cf0a702aeb": {
+   "Type": "AWS::SecretsManager::Secret",
+   "Properties": {
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Generated by the CDK for stack: ",
+       {
+        "Ref": "AWS::StackName"
+       }
+      ]
+     ]
+    },
+    "GenerateSecretString": {
+     "ExcludeCharacters": " %+~`#$&*()|[]{}:;<>?!'/@\"\\",
+     "GenerateStringKey": "password",
+     "PasswordLength": 30,
+     "SecretStringTemplate": "{\"username\":\"soyasync\"}"
+    },
+    "Name": "soyasync/rds/credentials"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncPostgisDb/Secret/Resource"
+   }
+  },
+  "SoyaSyncPostgisDbSecretAttachmentAC2E9B6E": {
+   "Type": "AWS::SecretsManager::SecretTargetAttachment",
+   "Properties": {
+    "SecretId": {
+     "Ref": "SoyaSyncKenyaStackSoyaSyncPostgisDbSecret7A7F913C3fdaad7efa858a3daf9490cf0a702aeb"
+    },
+    "TargetId": {
+     "Ref": "SoyaSyncPostgisDb6507277C"
+    },
+    "TargetType": "AWS::RDS::DBInstance"
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncPostgisDb/Secret/Attachment/Resource"
+   }
+  },
+  "SoyaSyncPostgisDb6507277C": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "AllocatedStorage": "30",
+    "CopyTagsToSnapshot": true,
+    "DBInstanceClass": "db.t4g.medium",
+    "DBName": "soyasync_ke",
+    "DBSubnetGroupName": {
+     "Ref": "SoyaSyncPostgisDbSubnetGroupCEB88A5F"
+    },
+    "DeletionProtection": true,
+    "Engine": "postgres",
+    "EngineVersion": "16",
+    "MasterUserPassword": {
+     "Fn::Join": [
+      "",
+      [
+       "{{resolve:secretsmanager:",
+       {
+        "Ref": "SoyaSyncKenyaStackSoyaSyncPostgisDbSecret7A7F913C3fdaad7efa858a3daf9490cf0a702aeb"
+       },
+       ":SecretString:password::}}"
+      ]
+     ]
+    },
+    "MasterUsername": "soyasync",
+    "MaxAllocatedStorage": 100,
+    "MultiAZ": false,
+    "PubliclyAccessible": false,
+    "StorageType": "gp2",
+    "VPCSecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "PostgisSecurityGroup6804396B",
+       "GroupId"
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncPostgisDb/Resource"
+   }
+  },
+  "SoyaSyncClusterBED54CF3": {
+   "Type": "AWS::ECS::Cluster",
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncCluster/Resource"
+   }
+  },
+  "SoyaSyncAlbF316A0BE": {
+   "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+   "Properties": {
+    "LoadBalancerAttributes": [
+     {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+     }
+    ],
+    "Scheme": "internet-facing",
+    "SecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "AlbSecurityGroup86A59E99",
+       "GroupId"
+      ]
+     }
+    ],
+    "Subnets": [
+     {
+      "Ref": "SoyaSyncVpcPublicSubnet1Subnet7B842802"
+     },
+     {
+      "Ref": "SoyaSyncVpcPublicSubnet2Subnet558F2966"
+     }
+    ],
+    "Type": "application"
+   },
+   "DependsOn": [
+    "SoyaSyncVpcPublicSubnet1DefaultRouteAE9563B5",
+    "SoyaSyncVpcPublicSubnet1RouteTableAssociationE294209B",
+    "SoyaSyncVpcPublicSubnet2DefaultRouteECD2DDE4",
+    "SoyaSyncVpcPublicSubnet2RouteTableAssociationE08B219D"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncAlb/Resource"
+   }
+  },
+  "SoyaSyncAlbHttpListenerD966C89B": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "DefaultActions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "SoyaSyncAlbHttpListenerWebTargetGroupGroup3C7607E7"
+      },
+      "Type": "forward"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "SoyaSyncAlbF316A0BE"
+    },
+    "Port": 80,
+    "Protocol": "HTTP"
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncAlb/HttpListener/Resource"
+   }
+  },
+  "SoyaSyncAlbHttpListenerApiRoutingRuleF6C99923": {
+   "Type": "AWS::ElasticLoadBalancingV2::ListenerRule",
+   "Properties": {
+    "Actions": [
+     {
+      "TargetGroupArn": {
+       "Ref": "ApiTargetGroup5723F19D"
+      },
+      "Type": "forward"
+     }
+    ],
+    "Conditions": [
+     {
+      "Field": "path-pattern",
+      "PathPatternConfig": {
+       "Values": [
+        "/v1/*",
+        "/health",
+        "/docs",
+        "/openapi.json"
+       ]
+      }
+     }
+    ],
+    "ListenerArn": {
+     "Ref": "SoyaSyncAlbHttpListenerD966C89B"
+    },
+    "Priority": 10
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncAlb/HttpListener/ApiRoutingRule/Resource"
+   }
+  },
+  "SoyaSyncAlbHttpListenerWebTargetGroupGroup3C7607E7": {
+   "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "Properties": {
+    "HealthCheckIntervalSeconds": 30,
+    "HealthCheckPath": "/api/health",
+    "Matcher": {
+     "HttpCode": "200"
+    },
+    "Port": 3000,
+    "Protocol": "HTTP",
+    "TargetGroupAttributes": [
+     {
+      "Key": "stickiness.enabled",
+      "Value": "false"
+     }
+    ],
+    "TargetType": "ip",
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/SoyaSyncAlb/HttpListener/WebTargetGroupGroup/Resource"
+   }
+  },
+  "ApiTaskDefTaskRole76FB19FA": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTaskDef/TaskRole/Resource"
+   }
+  },
+  "ApiTaskDefTaskRoleDefaultPolicy66F6BAC0": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:us-east-1::inference-profile/*",
+        "arn:aws:bedrock:*::foundation-model/*"
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ApiTaskDefTaskRoleDefaultPolicy66F6BAC0",
+    "Roles": [
+     {
+      "Ref": "ApiTaskDefTaskRole76FB19FA"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTaskDef/TaskRole/DefaultPolicy/Resource"
+   }
+  },
+  "ApiTaskDef37DBDBD0": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Command": [
+       "sh",
+       "-c",
+       "export DATABASE_URL=postgresql+asyncpg://$DB_USER:$DB_PASS@$DB_HOST:5432/$DB_NAME && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      ],
+      "Environment": [
+       {
+        "Name": "AWS_REGION",
+        "Value": "us-east-1"
+       },
+       {
+        "Name": "BEDROCK_MODEL_ID",
+        "Value": "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+       },
+       {
+        "Name": "DB_HOST",
+        "Value": {
+         "Fn::GetAtt": [
+          "SoyaSyncPostgisDb6507277C",
+          "Endpoint.Address"
+         ]
+        }
+       },
+       {
+        "Name": "DB_NAME",
+        "Value": "soyasync_ke"
+       }
+      ],
+      "Essential": true,
+      "Image": {
+       "Fn::Sub": "025472625581.dkr.ecr.us-east-1.${AWS::URLSuffix}/cdk-hnb659fds-container-assets-025472625581-us-east-1:1709f767fc489a7f97e14febf89210f92d95776192346aa0dc8bc1ad5c94265f"
+      },
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "ApiTaskDefApiContainerLogGroup0ACF4D7F"
+        },
+        "awslogs-stream-prefix": "soyasync-api",
+        "awslogs-region": "us-east-1"
+       }
+      },
+      "Name": "ApiContainer",
+      "PortMappings": [
+       {
+        "ContainerPort": 8000,
+        "Protocol": "tcp"
+       }
+      ],
+      "Secrets": [
+       {
+        "Name": "DB_USER",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "SoyaSyncPostgisDbSecretAttachmentAC2E9B6E"
+           },
+           ":username::"
+          ]
+         ]
+        }
+       },
+       {
+        "Name": "DB_PASS",
+        "ValueFrom": {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Ref": "SoyaSyncPostgisDbSecretAttachmentAC2E9B6E"
+           },
+           ":password::"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "Cpu": "512",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "ApiTaskDefExecutionRoleE6ABB053",
+      "Arn"
+     ]
+    },
+    "Family": "SoyaSyncKenyaStackApiTaskDefDC6CF6B5",
+    "Memory": "1024",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "RuntimePlatform": {
+     "CpuArchitecture": "X86_64",
+     "OperatingSystemFamily": "LINUX"
+    },
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "ApiTaskDefTaskRole76FB19FA",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTaskDef/Resource"
+   }
+  },
+  "ApiTaskDefApiContainerLogGroup0ACF4D7F": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 14
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTaskDef/ApiContainer/LogGroup/Resource"
+   }
+  },
+  "ApiTaskDefExecutionRoleE6ABB053": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTaskDef/ExecutionRole/Resource"
+   }
+  },
+  "ApiTaskDefExecutionRoleDefaultPolicy358EAD94": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Ref": "AWS::Partition"
+          },
+          ":ecr:us-east-1:025472625581:repository/cdk-hnb659fds-container-assets-025472625581-us-east-1"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": "ecr:GetAuthorizationToken",
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "ApiTaskDefApiContainerLogGroup0ACF4D7F",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:DescribeSecret"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Ref": "SoyaSyncPostgisDbSecretAttachmentAC2E9B6E"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ApiTaskDefExecutionRoleDefaultPolicy358EAD94",
+    "Roles": [
+     {
+      "Ref": "ApiTaskDefExecutionRoleE6ABB053"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTaskDef/ExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "ApiServiceC9037CF0": {
+   "Type": "AWS::ECS::Service",
+   "Properties": {
+    "Cluster": {
+     "Ref": "SoyaSyncClusterBED54CF3"
+    },
+    "DeploymentConfiguration": {
+     "Alarms": {
+      "AlarmNames": [],
+      "Enable": false,
+      "Rollback": false
+     },
+     "MaximumPercent": 200,
+     "MinimumHealthyPercent": 50
+    },
+    "DesiredCount": 1,
+    "EnableECSManagedTags": false,
+    "HealthCheckGracePeriodSeconds": 60,
+    "LaunchType": "FARGATE",
+    "LoadBalancers": [
+     {
+      "ContainerName": "ApiContainer",
+      "ContainerPort": 8000,
+      "TargetGroupArn": {
+       "Ref": "ApiTargetGroup5723F19D"
+      }
+     }
+    ],
+    "NetworkConfiguration": {
+     "AwsvpcConfiguration": {
+      "AssignPublicIp": "DISABLED",
+      "SecurityGroups": [
+       {
+        "Fn::GetAtt": [
+         "ApiSecurityGroup4E5BB726",
+         "GroupId"
+        ]
+       }
+      ],
+      "Subnets": [
+       {
+        "Ref": "SoyaSyncVpcPrivateSubnet1Subnet10F4041A"
+       },
+       {
+        "Ref": "SoyaSyncVpcPrivateSubnet2Subnet259492F9"
+       }
+      ]
+     }
+    },
+    "TaskDefinition": {
+     "Ref": "ApiTaskDef37DBDBD0"
+    }
+   },
+   "DependsOn": [
+    "ApiTaskDefTaskRoleDefaultPolicy66F6BAC0",
+    "ApiTaskDefTaskRole76FB19FA",
+    "SoyaSyncAlbHttpListenerApiRoutingRuleF6C99923"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiService/Service"
+   }
+  },
+  "ApiTargetGroup5723F19D": {
+   "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+   "Properties": {
+    "HealthCheckIntervalSeconds": 30,
+    "HealthCheckPath": "/health",
+    "Matcher": {
+     "HttpCode": "200"
+    },
+    "Port": 8000,
+    "Protocol": "HTTP",
+    "TargetGroupAttributes": [
+     {
+      "Key": "stickiness.enabled",
+      "Value": "false"
+     }
+    ],
+    "TargetType": "ip",
+    "VpcId": {
+     "Ref": "SoyaSyncVpc386658CE"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/ApiTargetGroup/Resource"
+   }
+  },
+  "WebTaskDefTaskRole73B79392": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebTaskDef/TaskRole/Resource"
+   }
+  },
+  "WebTaskDefDC37DBDB": {
+   "Type": "AWS::ECS::TaskDefinition",
+   "Properties": {
+    "ContainerDefinitions": [
+     {
+      "Environment": [
+       {
+        "Name": "API_INTERNAL_URL",
+        "Value": {
+         "Fn::Join": [
+          "",
+          [
+           "http://",
+           {
+            "Fn::GetAtt": [
+             "SoyaSyncAlbF316A0BE",
+             "DNSName"
+            ]
+           }
+          ]
+         ]
+        }
+       }
+      ],
+      "Essential": true,
+      "Image": {
+       "Fn::Sub": "025472625581.dkr.ecr.us-east-1.${AWS::URLSuffix}/cdk-hnb659fds-container-assets-025472625581-us-east-1:348d0dbfdd2a548d206ac3f41897ecc8f0d338720695ca641943fc3673da5b3a"
+      },
+      "LogConfiguration": {
+       "LogDriver": "awslogs",
+       "Options": {
+        "awslogs-group": {
+         "Ref": "WebTaskDefWebContainerLogGroup8D160E42"
+        },
+        "awslogs-stream-prefix": "soyasync-web",
+        "awslogs-region": "us-east-1"
+       }
+      },
+      "Name": "WebContainer",
+      "PortMappings": [
+       {
+        "ContainerPort": 3000,
+        "Protocol": "tcp"
+       }
+      ]
+     }
+    ],
+    "Cpu": "512",
+    "ExecutionRoleArn": {
+     "Fn::GetAtt": [
+      "WebTaskDefExecutionRoleA6D04B61",
+      "Arn"
+     ]
+    },
+    "Family": "SoyaSyncKenyaStackWebTaskDefA777B53B",
+    "Memory": "1024",
+    "NetworkMode": "awsvpc",
+    "RequiresCompatibilities": [
+     "FARGATE"
+    ],
+    "RuntimePlatform": {
+     "CpuArchitecture": "X86_64",
+     "OperatingSystemFamily": "LINUX"
+    },
+    "TaskRoleArn": {
+     "Fn::GetAtt": [
+      "WebTaskDefTaskRole73B79392",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebTaskDef/Resource"
+   }
+  },
+  "WebTaskDefWebContainerLogGroup8D160E42": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "RetentionInDays": 14
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebTaskDef/WebContainer/LogGroup/Resource"
+   }
+  },
+  "WebTaskDefExecutionRoleA6D04B61": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "ecs-tasks.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebTaskDef/ExecutionRole/Resource"
+   }
+  },
+  "WebTaskDefExecutionRoleDefaultPolicyABD5D4E0": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "ecr:BatchCheckLayerAvailability",
+        "ecr:GetDownloadUrlForLayer",
+        "ecr:BatchGetImage"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          "arn:",
+          {
+           "Ref": "AWS::Partition"
+          },
+          ":ecr:us-east-1:025472625581:repository/cdk-hnb659fds-container-assets-025472625581-us-east-1"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": "ecr:GetAuthorizationToken",
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "WebTaskDefWebContainerLogGroup8D160E42",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "WebTaskDefExecutionRoleDefaultPolicyABD5D4E0",
+    "Roles": [
+     {
+      "Ref": "WebTaskDefExecutionRoleA6D04B61"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebTaskDef/ExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "WebService7F8A1763": {
+   "Type": "AWS::ECS::Service",
+   "Properties": {
+    "Cluster": {
+     "Ref": "SoyaSyncClusterBED54CF3"
+    },
+    "DeploymentConfiguration": {
+     "Alarms": {
+      "AlarmNames": [],
+      "Enable": false,
+      "Rollback": false
+     },
+     "MaximumPercent": 200,
+     "MinimumHealthyPercent": 50
+    },
+    "DesiredCount": 1,
+    "EnableECSManagedTags": false,
+    "HealthCheckGracePeriodSeconds": 60,
+    "LaunchType": "FARGATE",
+    "LoadBalancers": [
+     {
+      "ContainerName": "WebContainer",
+      "ContainerPort": 3000,
+      "TargetGroupArn": {
+       "Ref": "SoyaSyncAlbHttpListenerWebTargetGroupGroup3C7607E7"
+      }
+     }
+    ],
+    "NetworkConfiguration": {
+     "AwsvpcConfiguration": {
+      "AssignPublicIp": "DISABLED",
+      "SecurityGroups": [
+       {
+        "Fn::GetAtt": [
+         "WebSecurityGroup73AF7387",
+         "GroupId"
+        ]
+       }
+      ],
+      "Subnets": [
+       {
+        "Ref": "SoyaSyncVpcPrivateSubnet1Subnet10F4041A"
+       },
+       {
+        "Ref": "SoyaSyncVpcPrivateSubnet2Subnet259492F9"
+       }
+      ]
+     }
+    },
+    "TaskDefinition": {
+     "Ref": "WebTaskDefDC37DBDB"
+    }
+   },
+   "DependsOn": [
+    "SoyaSyncAlbHttpListenerApiRoutingRuleF6C99923",
+    "SoyaSyncAlbHttpListenerD966C89B",
+    "SoyaSyncAlbHttpListenerWebTargetGroupGroup3C7607E7",
+    "WebTaskDefTaskRole73B79392"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/WebService/Service"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/31S227bMAz9lr4r2pYV2F5z2QoDxWbYRV8LWmFdLrZkiFSCwPC/D7Jixy2GPfHw8PACkmu9/vZdf76DM6/M4bhqqNJ9KWCOCs780qNZ6/65M2r3ap/zncpD1ZApQ2VRIndDhQuCT1A1eONv3IbZGQIhZ2dxBD+yPJpfIA8geIaLyj2dQPBWOLOC3uIsSJNcvY0ImLcWragSTfAklwfvQjfO8F8is7VH5kH5A+t+DwIVMGaWBaxBlfrPqfvtkpjUJRqfhtxvp8xB8chyCxZq9LpPnaMwmSfwNcpi8lnwMTIoNKz7XRNY0EfdBH+CryHulo97fCVL02Y/Ms4KkEW/4K65JfoTmXStBAeFDbCQaRwcKmjAGrL1aa37Tdc1ZMbzPTo4bMdYmuidv9QRC9qrZsL/iBchfcw7f6FLO5kPsXAHRdDqvnCpwGhz15AZfyShuEH/AsworPfOHNFnLdTxH1FiTBfYOSZx/rIFRtW4mnX/6Oq544SHQRXILniDakwvBWqyddT8DtIFGVR+kTdnP33VX+71/d0fJlr5YIVa1EWyfwGpNsrbcQMAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "SoyaSyncKenyaStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "LoadBalancerUrl": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "http://",
+      {
+       "Fn::GetAtt": [
+        "SoyaSyncAlbF316A0BE",
+        "DNSName"
+       ]
+      }
+     ]
+    ]
+   }
+  },
+  "ClusterName": {
+   "Value": {
+    "Ref": "SoyaSyncClusterBED54CF3"
+   }
+  },
+  "ApiTaskDefArn": {
+   "Value": {
+    "Ref": "ApiTaskDef37DBDBD0"
+   }
+  },
+  "ApiSecurityGroupId": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ApiSecurityGroup4E5BB726",
+     "GroupId"
+    ]
+   }
+  },
+  "PrivateSubnetIds": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      {
+       "Ref": "SoyaSyncVpcPrivateSubnet1Subnet10F4041A"
+      },
+      ",",
+      {
+       "Ref": "SoyaSyncVpcPrivateSubnet2Subnet259492F9"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

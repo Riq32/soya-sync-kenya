@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.venv/
+.env
+.env.local
+.env.production
+*.pem
+*.joblib
+data/raw_downloads/
