@@ -1,14 +1,35 @@
 import Link from "next/link";
-import { fetchVerifiedLots } from "@/lib/api";
+import { fetchVerifiedLots, type VerifiedLotSummary } from "@/lib/api";
 
 export default async function MarketplacePage() {
-  const lots = await fetchVerifiedLots();
+  let lots: VerifiedLotSummary[] = [];
+  let loadError: string | null = null;
+
+  try {
+    lots = await fetchVerifiedLots();
+  } catch (error) {
+    loadError =
+      error instanceof Error
+        ? error.message
+        : "Unable to reach the SoyaSync backend.";
+  }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-2xl font-bold text-slate-900">
         Verified Food-Grade Soybean Lots (KS EAS 762)
       </h1>
+
+      {loadError && (
+        <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <p className="font-semibold">Backend waking up or unreachable</p>
+          <p className="mt-1">
+            {loadError}. Render Free instances take ~30–40 seconds to wake up
+            after inactivity—wait a moment and refresh this page.
+          </p>
+        </div>
+      )}
+
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {lots.map((lot) => (
           <div
@@ -31,7 +52,8 @@ export default async function MarketplacePage() {
             </p>
             <div className="mt-4 flex items-center justify-between border-t pt-4 text-sm">
               <span>
-                <strong>{lot.totalVolumeKg.toLocaleString()} kg</strong> ({lot.proteinPct}% protein)
+                <strong>{lot.totalVolumeKg.toLocaleString()} kg</strong> (
+                {lot.proteinPct}% protein)
               </span>
               <Link
                 href={`/batch/${lot.batchId}`}

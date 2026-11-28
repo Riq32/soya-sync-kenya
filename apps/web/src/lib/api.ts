@@ -1,6 +1,18 @@
+function normalizeApiUrl(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const cleaned = raw
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/^(https?:)\/(?!\/)/i, "$1//")
+    .replace(/\/+$/, "");
+  return cleaned || undefined;
+}
+
 const API_BASE =
-  (typeof window === "undefined" ? process.env.API_INTERNAL_URL : undefined) ??
-  process.env.NEXT_PUBLIC_API_URL ??
+  (typeof window === "undefined"
+    ? normalizeApiUrl(process.env.API_INTERNAL_URL)
+    : undefined) ??
+  normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL) ??
   "http://localhost:8000";
 
 export interface AgriResource {
